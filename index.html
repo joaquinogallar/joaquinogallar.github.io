@@ -52,11 +52,97 @@
 
       <section id="main-section">
         <div class="m-title-container">
-          <h1>Crafting Reliable Solutions with Java & Spring Boot</h1>
-          <p class="roboto-mono">Joaquin Ogallar / Software Engineer</p>
+          <p class="roboto-mono m-eyebrow">Joaquin Ogallar / Software Engineer</p>
+          <h1>I build and migrate order systems in Java &amp; Spring Boot</h1>
+          <p class="m-subtitle">
+            Sole developer of a wholesale order backend that moved from its own pricing engine to the company's ERP as the source of truth.
+          </p>
+          <ul class="m-stats">
+            <li><strong>Sole developer</strong><span>design to deployment</span></li>
+            <li><strong>ERP migration</strong><span>own engine &rarr; SISNET</span></li>
+            <li><strong>&minus;6,700 lines</strong><span>of legacy code removed</span></li>
+          </ul>
+          <div class="m-actions">
+            <a class="m-btn m-btn-primary" href="#case-study">Read the case study</a>
+            <a class="m-btn" href="https://www.linkedin.com/in/joaquinogallar/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="m-btn" href="https://github.com/joaquinogallar" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
       </section>
-      
+
+      <section id="case-study">
+        <div class="cs-container">
+          <p class="roboto-mono cs-eyebrow">Featured case study</p>
+          <h2 class="subtitle">From a home-grown pricing engine to the ERP as the source of truth</h2>
+          <p class="cs-lead">
+            Order management backend for a wholesale company in the Sabbatini group. I'm the only developer: design, implementation, security, migrations and deployment.
+            <span class="cs-stack">Java 21 &middot; Spring Boot &middot; PostgreSQL &middot; Flyway &middot; Docker</span>
+          </p>
+
+          <figure class="cs-diagram">
+            <svg viewBox="0 0 860 260" role="img" aria-labelledby="cs-diagram-title cs-diagram-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="cs-diagram-title">Architecture before and after the migration</title>
+              <desc id="cs-diagram-desc">Before: the order app talks to a backend that owns its own prices, discounts, customers and catalog. After: the backend keeps local snapshots, validates order drafts and synchronizes with the SISNET ERP, which is the source of truth.</desc>
+              <defs>
+                <marker id="cs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" class="d-arrowhead" />
+                </marker>
+              </defs>
+              <text x="20" y="26" class="d-label">BEFORE</text>
+              <rect x="20" y="105" width="90" height="46" rx="8" class="d-box" />
+              <text x="65" y="133" text-anchor="middle" class="d-text">Order app</text>
+              <line x1="110" y1="128" x2="168" y2="128" class="d-line" marker-end="url(#cs-arrow)" />
+              <rect x="170" y="50" width="190" height="160" rx="10" class="d-box d-box-main" />
+              <text x="265" y="78" text-anchor="middle" class="d-title">Backend</text>
+              <text x="265" y="112" text-anchor="middle" class="d-text d-muted">Own prices &amp; discounts</text>
+              <text x="265" y="140" text-anchor="middle" class="d-text d-muted">Own customers</text>
+              <text x="265" y="168" text-anchor="middle" class="d-text d-muted">Own catalog</text>
+
+              <line x1="400" y1="30" x2="400" y2="240" class="d-divider" />
+
+              <text x="440" y="26" class="d-label">AFTER</text>
+              <rect x="440" y="105" width="90" height="46" rx="8" class="d-box" />
+              <text x="485" y="133" text-anchor="middle" class="d-text">Order app</text>
+              <line x1="530" y1="128" x2="578" y2="128" class="d-line" marker-end="url(#cs-arrow)" />
+              <rect x="580" y="50" width="130" height="160" rx="10" class="d-box d-box-main" />
+              <text x="645" y="78" text-anchor="middle" class="d-title">Backend</text>
+              <text x="645" y="112" text-anchor="middle" class="d-text d-muted">Snapshots</text>
+              <text x="645" y="140" text-anchor="middle" class="d-text d-muted">Order drafts</text>
+              <text x="645" y="168" text-anchor="middle" class="d-text d-muted">Revalidation</text>
+              <line x1="710" y1="128" x2="738" y2="128" class="d-line" marker-start="url(#cs-arrow)" marker-end="url(#cs-arrow)" />
+              <rect x="740" y="80" width="110" height="96" rx="10" class="d-box d-box-erp" />
+              <text x="795" y="122" text-anchor="middle" class="d-title">SISNET</text>
+              <text x="795" y="142" text-anchor="middle" class="d-text d-muted">source of truth</text>
+            </svg>
+          </figure>
+
+          <div class="cs-grid">
+            <div>
+              <h3>Starting point</h3>
+              <p>
+                The backend began with its own commercial logic: pricing, discounts, promotions and customers lived in its own database. The company's ERP, SISNET, was already the system its business ran on.
+              </p>
+            </div>
+            <div>
+              <h3>Decision</h3>
+              <p>
+                Make the ERP the single source of truth and turn the backend into a client of it, instead of keeping two parallel commercial models in sync.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="cs-steps-title">How I did it</h3>
+          <ol class="cs-steps">
+            <li><strong>Synced first.</strong> Catalog and customers from SISNET into local snapshots, with optional local accounts.</li>
+            <li><strong>Revalidated orders.</strong> Order drafts are checked against SISNET again before they are confirmed.</li>
+            <li><strong>Brought history in.</strong> Imported and queried historical ERP orders, and added manual delivery of confirmed orders.</li>
+            <li><strong>Switched off, then removed.</strong> The legacy commercial flow was disabled by default behind a flag, then deleted: about 6,700 lines across 89 files.</li>
+            <li><strong>Proved it.</strong> A regression test suite and a database migration guarded the removal, so nothing else broke.</li>
+            <li><strong>Hardened the import.</strong> Invalid catalog records are skipped and reported, and the last valid copy of a customer is kept.</li>
+          </ol>
+          <p class="cs-note">Company and client details are intentionally left out.</p>
+        </div>
+      </section>
 
       <section id="my-experience-section">
         <nav class="me-nav-container">
@@ -130,32 +216,8 @@
           </p>
 
           <div class="am-contact-container">
-            <a
-              id="am-c-linkedIn"
-              class="am-c"
-              href="https://www.linkedin.com/in/joaquinogallar/"
-              target="_blank"
-              rel="noopener"
-            >
-              <p>LinkedIn</p>
-            </a>
-            <a
-              id="am-c-gitHub"
-              class="am-c"
-              href="https://github.com/joaquinogallar"
-              target="_blank"
-              rel="noopener"
-            >
-              <p>GitHub</p>
-            </a>
-            <a
-              id="am-c-cv"
-              class="am-c"
-              href="./assets/cv/cv.pdf"
-              download
-            >
-              <p>CV</p>
-            </a>
+            <a class="am-c" href="https://www.linkedin.com/in/joaquinogallar/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="am-c" href="https://github.com/joaquinogallar" target="_blank" rel="noopener">GitHub</a>
           </div>
           <div class="am-skills-container">
             <h2 class="subtitle">Skills</h2>
